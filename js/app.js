@@ -70,14 +70,18 @@ function createProductCard(product) {
 
   return `
     <article class="product-card">
-      <div class="product-card__image-wrap">
-        ${badgeHTML}
-        <img src="${product.image}" alt="${product.name}" loading="lazy">
-      </div>
-      <div class="product-card__body">
-        <h3 class="product-card__name">${product.name}</h3>
-        <p class="product-card__volume">${product.volume}</p>
-        <p class="product-card__price">${formatPrice(product.price)}</p>
+      <a href="product.html?id=${product.id}" class="product-card__link">
+        <div class="product-card__image-wrap">
+          ${badgeHTML}
+          <img src="${product.image}" alt="${product.name}" loading="lazy">
+        </div>
+        <div class="product-card__body">
+          <h3 class="product-card__name">${product.name}</h3>
+          <p class="product-card__volume">${product.volume}</p>
+          <p class="product-card__price">${formatPrice(product.price)}</p>
+        </div>
+      </a>
+      <div class="product-card__body product-card__body--action">
         <button class="product-card__add-btn" data-product-id="${product.id}">В корзину</button>
       </div>
     </article>

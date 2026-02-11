@@ -858,6 +858,234 @@ ul, ol {
   flex: none;
 }
 
+/* ===== PRODUCT CARD LINK ===== */
+.product-card__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.product-card__body--action {
+  padding-top: 0;
+}
+
+/* ===== PRODUCT DETAIL PAGE (PDP) ===== */
+.pdp {
+  padding: 8px 0 48px;
+}
+
+.pdp__layout {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Gallery */
+.pdp__gallery {
+  width: 100%;
+}
+
+.pdp__main-image-wrap {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #f0efed;
+  border: 1px solid var(--border);
+}
+
+.pdp__main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s;
+}
+
+.pdp__badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  z-index: 1;
+}
+
+.pdp__thumbnails {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.pdp__thumb {
+  width: 72px;
+  height: 90px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.3s, border-color 0.3s;
+  background: #f0efed;
+}
+
+.pdp__thumb.active,
+.pdp__thumb:hover {
+  opacity: 1;
+  border-color: var(--text);
+}
+
+.pdp__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Info */
+.pdp__info {
+  width: 100%;
+}
+
+.pdp__category {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.pdp__name {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.pdp__volume-label {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 12px;
+}
+
+.pdp__price {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+/* Volume selector */
+.pdp__volumes {
+  margin-bottom: 24px;
+}
+
+.pdp__volumes-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 10px;
+}
+
+.pdp__volumes-options {
+  display: flex;
+  gap: 8px;
+}
+
+.pdp__volume-btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: var(--font-body);
+}
+
+.pdp__volume-btn:hover {
+  border-color: var(--text);
+}
+
+.pdp__volume-btn.active {
+  background: var(--text);
+  color: #fff;
+  border-color: var(--text);
+}
+
+/* Actions */
+.pdp__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+/* Accordions */
+.pdp__accordions {
+  border-top: 1px solid var(--border);
+}
+
+.accordion {
+  border-bottom: 1px solid var(--border);
+}
+
+.accordion__header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  color: var(--text);
+  transition: color 0.3s;
+}
+
+.accordion__header:hover {
+  color: var(--accent);
+}
+
+.accordion__icon {
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+
+.accordion--open .accordion__icon {
+  transform: rotate(45deg);
+}
+
+.accordion__body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+  padding: 0;
+}
+
+.accordion--open .accordion__body {
+  max-height: 500px;
+  padding: 0 0 20px;
+}
+
+.accordion__body p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #555;
+}
+
 /* ===== RESPONSIVE: >=480px ===== */
 @media (min-width: 480px) {
   .product-card {
@@ -910,6 +1138,41 @@ ul, ol {
 
   .footer__inner {
     grid-template-columns: 1.5fr 1fr 1fr;
+  }
+
+  /* PDP desktop layout */
+  .pdp__layout {
+    flex-direction: row;
+    gap: 48px;
+  }
+
+  .pdp__gallery {
+    flex: 0 0 55%;
+    max-width: 55%;
+  }
+
+  .pdp__info {
+    flex: 1;
+    position: sticky;
+    top: 100px;
+    align-self: flex-start;
+  }
+
+  .pdp__name {
+    font-size: 2.5rem;
+  }
+
+  .pdp__thumb {
+    width: 80px;
+    height: 100px;
+  }
+
+  .pdp__actions {
+    flex-direction: row;
+  }
+
+  .pdp__actions .btn {
+    flex: 1;
   }
 }
 
