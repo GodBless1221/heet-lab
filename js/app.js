@@ -4,9 +4,22 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
+  initHeroSlideshow();
   renderNewArrivals();
   renderCategories();
 });
+
+/* ——— Hero Slideshow ——— */
+function initHeroSlideshow() {
+  const slides = document.querySelectorAll('.hero__slide');
+  if (slides.length <= 1) return;
+  let current = 0;
+  setInterval(() => {
+    slides[current].classList.remove('hero__slide--active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('hero__slide--active');
+  }, 5000);
+}
 
 /* ——— Mobile Menu ——— */
 function initMobileMenu() {
@@ -49,17 +62,22 @@ function renderCategories() {
   const grid = document.getElementById('categoriesGrid');
   if (!grid) return;
 
-  grid.innerHTML = CATEGORIES.map(cat => `
+  grid.innerHTML = CATEGORIES.map(cat => {
+    const imageContent = cat.image
+      ? `<img src="${cat.image}" alt="${cat.name}" loading="lazy">`
+      : `<span class="category-card__placeholder">${cat.name.charAt(0)}</span>`;
+    return `
     <a href="catalog.html?category=${cat.id}" class="category-card">
       <div class="category-card__image-wrap">
-        <img src="${cat.image}" alt="${cat.name}" loading="lazy">
+        ${imageContent}
       </div>
       <div class="category-card__body">
         <h3 class="category-card__name">${cat.name}</h3>
         <span class="category-card__link">Подробнее</span>
       </div>
     </a>
-  `).join('');
+  `;
+  }).join('');
 }
 
 /* ——— Product Card Template ——— */
